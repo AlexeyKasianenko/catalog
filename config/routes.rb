@@ -11,4 +11,11 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   root "products#index"
+
+  resource :products do
+    collection do
+      get :index
+      get :show
+    end
+  end
 end

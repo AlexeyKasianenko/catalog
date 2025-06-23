@@ -1,21 +1,18 @@
 <div class="container">
-    <% @products.each_cons(4).to_a.each do |row| %>
-      <div class="row mb-5">
-        <% row.each do |product| %>
-            <div class="col">
-              <div class="card">
-                <img class="card-img-top" src="<%= product.image_url %>" alt="<%= product.name %>">
-                <div class="card-body">
-                  <h5 class="card-title"><%= product.name %></h5>
-                  <p class="card-text" style="height: 100px; overflow: hidden;">
-                    <%= product.description %>
-                  </p>
-                  <p class="card-text">Price: $<%= product.price %></p>
-                  <p class="card-text">Rating: <%= product.rating %></p>
-                </div>
-              </div>
-            </div>
-          <% end %>
+  <%= turbo_frame_tag "products_filter" do %>
+    <%= form_with url: products_path, method: :get,
+                  class: "row",
+                  data: { controller: "filter", action: "input->filter#search", turbo_frame: "products_list" },
+                  local: false do %>
+      <div class="mb-3 col">
+        <%= text_field_tag :name, params[:name], placeholder: "Filter by name", class: "form-control", data: { filter_target: "input" } %>
       </div>
-   <% end %>
+      <div class="mb-3 col">
+        <%= select_tag :rating, options_for_select([1, 2, 3, 4, 5], params[:rating]), include_blank: "Rating", class: "form-control", data: { filter_target: "select" } %>
+      </div>
+    <% end %>
+  <% end %>
+  <%= turbo_frame_tag "products_list" do %>
+    <%= render partial: "products_grid", locals: { products: @products }%>
+  <% end %>
 </div>
