@@ -1,16 +1,28 @@
-<div class="container">
+<div class="container mt-5">
   <%= turbo_frame_tag "products_filter" do %>
+    <div class="row">
     <%= form_with url: products_path, method: :get,
-                  class: "row",
+                  html: { class: "col-10", role: "form" },
                   data: { controller: "filter", action: "input->filter#search", turbo_frame: "products_list" },
                   local: false do %>
-      <div class="mb-3 col">
-        <%= text_field_tag :name, params[:name], placeholder: "Filter by name", class: "form-control", data: { filter_target: "input" } %>
-      </div>
-      <div class="mb-3 col">
-        <%= select_tag :rating, options_for_select([1, 2, 3, 4, 5], params[:rating]), include_blank: "Rating", class: "form-control", data: { filter_target: "select" } %>
+      <div class="card mb-5">
+        <div class="card-body">
+          <h5 class="card-title">Filter Products</h5>
+          <div class="row">
+            <div class="col">
+              <%= text_field_tag :name, params[:name], placeholder: "Filter by name", class: "form-control", data: { filter_target: "input" } %>
+            </div>
+            <div class="col">
+              <%= select_tag :rating, options_for_select(Feedback::RATINGS, params[:rating]), include_blank: "Rating", class: "form-control", data: { filter_target: "select" } %>
+            </div>
+          </div>
+        </div>
       </div>
     <% end %>
+    <div class="col-2">
+      <%= link_to "Export Reviews", export_product_feedbacks_path(product_id: 0), class: "float-end btn btn-primary", data: { turbo_frame: "_top" } %>
+    </div>
+    </div>
   <% end %>
   <%= turbo_frame_tag "products_list" do %>
     <%= render partial: "products_grid", locals: { products: @products }%>
