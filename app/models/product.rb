@@ -7,10 +7,15 @@ class Product < ApplicationRecord
   validates :stock_quantity, presence: true, numericality: { only_integer: true, greater_than_or_equal_to: 0 }
 
   scope :with_name, ->(name) { where("name LIKE ?", "%#{name}%") }
-  scope :with_rating, ->(rating) {
+  scope :with_min_rating, ->(min_rating = 1) {
     joins(:reviews)
     .group("products.id")
-    .having("AVG(feedbacks.rating) >= ?", rating.to_f)
+    .having("AVG(feedbacks.rating) >= ?", min_rating.to_f)
+  }
+  scope :with_max_rating, ->(max_rating = 5) {
+    joins(:reviews)
+      .group("products.id")
+      .having("AVG(feedbacks.rating) <= ?", max_rating.to_f)
   }
   scope :order_by_rating, -> {
     joins(:reviews)
@@ -25,7 +30,8 @@ class Product < ApplicationRecord
   def self.search(search_params)
     products = Product.all
     products = products.with_name(search_params[:name]) if search_params[:name].present?
-    products = products.with_rating(search_params[:rating]) if search_params[:rating].present?
+    products = products.with_min_rating(search_params[:min_rating]) if search_params[:min_rating].present?
+    products = products.with_max_rating(search_params[:max_rating]) if search_params[:max_rating].present?
     products
   end
 end
