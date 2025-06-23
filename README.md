@@ -12,8 +12,12 @@ Things you may want to cover:
 * Configuration
 
 * Database creation
+ rails db:create
 
+* Database migration
+ rails db:migrate
 * Database initialization
+ rails db:seed
 
 * How to run the test suite
 

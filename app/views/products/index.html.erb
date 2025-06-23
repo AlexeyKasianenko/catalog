@@ -13,7 +13,10 @@
               <%= text_field_tag :name, params[:name], placeholder: "Filter by name", class: "form-control", data: { filter_target: "input" } %>
             </div>
             <div class="col">
-              <%= select_tag :rating, options_for_select(Feedback::RATINGS, params[:rating]), include_blank: "Rating", class: "form-control", data: { filter_target: "select" } %>
+              <%= select_tag :min_rating, options_for_select(Feedback::RATINGS, params[:min_rating]), include_blank: "Min rating", class: "form-control", data: { filter_target: "select" } %>
+            </div>
+            <div class="col">
+              <%= select_tag :max_rating, options_for_select(Feedback::RATINGS, params[:max_rating]), include_blank: "Max rating", class: "form-control", data: { filter_target: "select" } %>
             </div>
           </div>
         </div>

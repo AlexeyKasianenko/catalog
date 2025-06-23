@@ -14,7 +14,7 @@ class FeedbacksController <ApplicationController
   def export
     feedbacks = if params[:product_id].to_i == 0
                   Feedback.includes(:user, :product)
-                else
+    else
                   Feedback.includes(:user, :product).where(product_id: params[:product_id])
     end
     csv = ExportFeedbacksService.call(feedbacks)
